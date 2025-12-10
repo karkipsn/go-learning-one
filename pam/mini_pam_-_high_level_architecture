@@ -1,0 +1,55 @@
+digraph "Mini PAM - High Level Architecture" {
+	graph [fontcolor="#2D3436" fontname="Sans-Serif" fontsize=15 label="Mini PAM - High Level Architecture" nodesep=0.60 pad=2.0 rankdir=TB ranksep=0.75 splines=ortho]
+	node [fixedsize=true fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 height=1.4 imagescale=true labelloc=b shape=box style=rounded width=1.4]
+	edge [color="#7B8894"]
+	subgraph "cluster_User Environment" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="User Environment" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"62bef04e32de4612a16df706b083882d" [label=Users height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/client/user.png" shape=none]
+		"004e177e948445a0869ad525b81a9ff9" [label="CLI Client
+(pam)" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/client/client.png" shape=none]
+		"9d1d210654434f6ba775cd4806965df7" [label="Admin CLI
+(pam-admin)" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/client/client.png" shape=none]
+	}
+	subgraph "cluster_Control Plane" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Control Plane" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"1dab339b335d4a718173a224528b190c" [label="API Gateway
+(Authentication)" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		subgraph "cluster_Core Services" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="Core Services" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"216b86154db7488d81655b1958bb69af" [label="RBAC Engine
+(Casbin)" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+			c03a2eb373e847deb86669c730a5bc2e [label="Session Manager" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+			e073d5ce5b95470b92eaccdb0f79f670 [label="Audit Logger" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		}
+		"18a5952c749c46d09356987beed59531" [label="Database
+(Users, Roles, VMs)" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/database/postgresql.png" shape=none]
+	}
+	subgraph "cluster_Managed VMs" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Managed VMs" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"074589c630994dbab15d1a4e21f8453a" [label="VM Agent
+prod-web-01" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		"1d330511ac08424da04336a6006a9592" [label="VM Agent
+prod-api-01" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		cad01ec4667b4e06baf0cb1b96e70c7c [label="VM Agent
+dev-server-01" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+	}
+	"62bef04e32de4612a16df706b083882d" -> "004e177e948445a0869ad525b81a9ff9" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"004e177e948445a0869ad525b81a9ff9" -> "1dab339b335d4a718173a224528b190c" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"62bef04e32de4612a16df706b083882d" -> "9d1d210654434f6ba775cd4806965df7" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"9d1d210654434f6ba775cd4806965df7" -> "1dab339b335d4a718173a224528b190c" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1dab339b335d4a718173a224528b190c" -> "216b86154db7488d81655b1958bb69af" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1dab339b335d4a718173a224528b190c" -> c03a2eb373e847deb86669c730a5bc2e [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1dab339b335d4a718173a224528b190c" -> e073d5ce5b95470b92eaccdb0f79f670 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"216b86154db7488d81655b1958bb69af" -> "18a5952c749c46d09356987beed59531" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	c03a2eb373e847deb86669c730a5bc2e -> "18a5952c749c46d09356987beed59531" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e073d5ce5b95470b92eaccdb0f79f670 -> "18a5952c749c46d09356987beed59531" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1dab339b335d4a718173a224528b190c" -> "074589c630994dbab15d1a4e21f8453a" [label="grant/revoke" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1dab339b335d4a718173a224528b190c" -> "1d330511ac08424da04336a6006a9592" [label="grant/revoke" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1dab339b335d4a718173a224528b190c" -> cad01ec4667b4e06baf0cb1b96e70c7c [label="grant/revoke" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"074589c630994dbab15d1a4e21f8453a" -> "1dab339b335d4a718173a224528b190c" [label=heartbeat dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1d330511ac08424da04336a6006a9592" -> "1dab339b335d4a718173a224528b190c" [label=heartbeat dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	cad01ec4667b4e06baf0cb1b96e70c7c -> "1dab339b335d4a718173a224528b190c" [label=heartbeat dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"004e177e948445a0869ad525b81a9ff9" -> "074589c630994dbab15d1a4e21f8453a" [label=SSH dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	"004e177e948445a0869ad525b81a9ff9" -> "1d330511ac08424da04336a6006a9592" [label=SSH dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	"004e177e948445a0869ad525b81a9ff9" -> cad01ec4667b4e06baf0cb1b96e70c7c [label=SSH dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+}

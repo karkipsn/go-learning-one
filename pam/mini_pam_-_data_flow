@@ -1,0 +1,45 @@
+digraph "Mini PAM - Data Flow" {
+	graph [fontcolor="#2D3436" fontname="Sans-Serif" fontsize=15 label="Mini PAM - Data Flow" nodesep=0.60 pad=2.0 rankdir=TB ranksep=0.75 splines=ortho]
+	node [fixedsize=true fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 height=1.4 imagescale=true labelloc=b shape=box style=rounded width=1.4]
+	edge [color="#7B8894"]
+	subgraph "cluster_Input Layer" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Input Layer" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"254386c9fb734796afa6707071d8a2d6" [label="User Input" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/client/user.png" shape=none]
+		fcf31c43afc541508d0ea1f795c75f42 [label="Admin Input" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/client/user.png" shape=none]
+	}
+	subgraph "cluster_Application Layer" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Application Layer" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		a2c4cf625caf4f928d7fc5fc701a01c8 [label="CLI Client" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/client/client.png" shape=none]
+		"4392ee4557e84ee9938cbf7a78da1b17" [label="API Server" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+	}
+	subgraph "cluster_Business Logic" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Business Logic" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"8805addde4a34cc4b6c4c82f3cc2965d" [label=Authentication height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		"9fcb0394d9a84f1eb028eb497d16279a" [label=Authorization height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		abd567351d89443e92959d780350039f [label="Session Mgmt" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+	}
+	subgraph "cluster_Data Layer" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Data Layer" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		dfdcdba644cf46ab903e350202326231 [label=PostgreSQL height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/database/postgresql.png" shape=none]
+		"4699fc14649f47d2a07be35ed3f52a12" [label="Audit Logs" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+	}
+	subgraph "cluster_Execution Layer" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Execution Layer" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"4d91b0ab1edc4c3b854ca5a82da20f67" [label="VM Agents" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+	}
+	"254386c9fb734796afa6707071d8a2d6" -> a2c4cf625caf4f928d7fc5fc701a01c8 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	a2c4cf625caf4f928d7fc5fc701a01c8 -> "4392ee4557e84ee9938cbf7a78da1b17" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	fcf31c43afc541508d0ea1f795c75f42 -> a2c4cf625caf4f928d7fc5fc701a01c8 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	a2c4cf625caf4f928d7fc5fc701a01c8 -> "4392ee4557e84ee9938cbf7a78da1b17" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4392ee4557e84ee9938cbf7a78da1b17" -> "8805addde4a34cc4b6c4c82f3cc2965d" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"8805addde4a34cc4b6c4c82f3cc2965d" -> dfdcdba644cf46ab903e350202326231 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4392ee4557e84ee9938cbf7a78da1b17" -> "9fcb0394d9a84f1eb028eb497d16279a" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"9fcb0394d9a84f1eb028eb497d16279a" -> dfdcdba644cf46ab903e350202326231 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4392ee4557e84ee9938cbf7a78da1b17" -> abd567351d89443e92959d780350039f [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	abd567351d89443e92959d780350039f -> dfdcdba644cf46ab903e350202326231 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	abd567351d89443e92959d780350039f -> "4d91b0ab1edc4c3b854ca5a82da20f67" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"8805addde4a34cc4b6c4c82f3cc2965d" -> "4699fc14649f47d2a07be35ed3f52a12" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"9fcb0394d9a84f1eb028eb497d16279a" -> "4699fc14649f47d2a07be35ed3f52a12" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	abd567351d89443e92959d780350039f -> "4699fc14649f47d2a07be35ed3f52a12" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4d91b0ab1edc4c3b854ca5a82da20f67" -> "4699fc14649f47d2a07be35ed3f52a12" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+}

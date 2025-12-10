@@ -1,0 +1,66 @@
+digraph "PAM High-Level Architecture" {
+	graph [fontcolor="#2D3436" fontname="Sans-Serif" fontsize=15 label="PAM High-Level Architecture" nodesep=1.0 pad=2.0 rankdir=TB ranksep=1.0 splines=ortho]
+	node [fixedsize=true fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 height=1.4 imagescale=true labelloc=b shape=box style=rounded width=1.4]
+	edge [color="#7B8894"]
+	"53efe66fe713426f86a2a71ec07d9478" -> d09016cef9a54ee285f822f7ac05f830 [label=mTLS dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"53efe66fe713426f86a2a71ec07d9478" -> "12e16e28e3ce4ce591782a91234eda93" [label=mTLS dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"53efe66fe713426f86a2a71ec07d9478" -> "37a250dc713942fbb65e8e26b22ad6a9" [label=mTLS dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"37a250dc713942fbb65e8e26b22ad6a9" -> "865be3b608a14491964a71babb8ddf06" [label=store dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"6173dd8828ef48f695e4a523064825d5" -> "53efe66fe713426f86a2a71ec07d9478" [label=REST dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	subgraph "cluster_Control Panel" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Control Panel" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		subgraph "cluster_Core Services" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="Core Services" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			d09016cef9a54ee285f822f7ac05f830 [label="Certificate
+Authority" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/security/vault.png" shape=none]
+			"12e16e28e3ce4ce591782a91234eda93" [label="Policy
+Engine" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+			"865be3b608a14491964a71babb8ddf06" [label="Audit Log
+Store" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/database/postgresql.png" shape=none]
+		}
+		subgraph cluster_Management {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label=Management labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"37a250dc713942fbb65e8e26b22ad6a9" [label="Session
+Manager" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+			"53efe66fe713426f86a2a71ec07d9478" [label="API
+Gateway" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/network/nginx.png" shape=none]
+			"6173dd8828ef48f695e4a523064825d5" [label="Dashboard
+UI" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/programming/framework/react.png" shape=none]
+		}
+	}
+	"490a8cd116ab479cacf2003c00bfaca2" [label="Load Balancer" height=1.9 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/network/nginx.png" shape=none]
+	"53efe66fe713426f86a2a71ec07d9478" -> "490a8cd116ab479cacf2003c00bfaca2" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	subgraph "cluster_Virtual Machines - Development" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Virtual Machines - Development" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"9dbc0f9d0517476a8d46d4c9b43a0f59" [label="Agent
+VM-Dev-1" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		"68aedf9528ee4beaac0f806e60c6639b" [label="Agent
+VM-Dev-2" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		"3eef8a4aad1843e2aed75278b0801777" [label="Agent
+VM-Dev-3" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+	}
+	subgraph "cluster_Virtual Machines - Staging" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Virtual Machines - Staging" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"487bd21ba0ea41fdb988339a898d70a3" [label="Agent
+VM-Stage-1" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		a7baf708ffed47c383f3247b09be999f [label="Agent
+VM-Stage-2" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+	}
+	subgraph "cluster_Virtual Machines - Production" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Virtual Machines - Production" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"6a73f93ada6149e0995db876c438f930" [label="Agent
+VM-Prod-1" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		b4053f53b7654353a20f2b19290607d4 [label="Agent
+VM-Prod-2" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+		"81b5d106b85049b59e3a0bb431e535c7" [label="Agent
+VM-Prod-3" height=2.3 image="/opt/homebrew/Caskroom/miniconda/base/envs/thesis/lib/python3.11/site-packages/resources/onprem/compute/server.png" shape=none]
+	}
+	"490a8cd116ab479cacf2003c00bfaca2" -> "9dbc0f9d0517476a8d46d4c9b43a0f59" [label="gRPC/mTLS" color=green dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	"490a8cd116ab479cacf2003c00bfaca2" -> "68aedf9528ee4beaac0f806e60c6639b" [label="gRPC/mTLS" color=green dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	"490a8cd116ab479cacf2003c00bfaca2" -> "3eef8a4aad1843e2aed75278b0801777" [label="gRPC/mTLS" color=green dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	"490a8cd116ab479cacf2003c00bfaca2" -> "487bd21ba0ea41fdb988339a898d70a3" [label="gRPC/mTLS" color=green dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	"490a8cd116ab479cacf2003c00bfaca2" -> a7baf708ffed47c383f3247b09be999f [label="gRPC/mTLS" color=green dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	"490a8cd116ab479cacf2003c00bfaca2" -> "6a73f93ada6149e0995db876c438f930" [label="gRPC/mTLS" color=green dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	"490a8cd116ab479cacf2003c00bfaca2" -> b4053f53b7654353a20f2b19290607d4 [label="gRPC/mTLS" color=green dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	"490a8cd116ab479cacf2003c00bfaca2" -> "81b5d106b85049b59e3a0bb431e535c7" [label="gRPC/mTLS" color=green dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+}
