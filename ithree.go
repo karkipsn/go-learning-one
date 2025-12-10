@@ -37,8 +37,21 @@ func (i invalid) cost() float64 {
 	return 0.0
 }
 
+func printNumericValue(num interface{}) {
+	switch v := num.(type) {
+	case int:
+		fmt.Printf("%T\n", v)
+	case string:
+		fmt.Printf("%T\n", v)
+	default:
+		fmt.Printf("%T\n", v)
+	}
+
+}
 
 func getExpenseReport(e expense) (string, float64) {
+
+// A type switch is similar to a regular switch statement, but the cases specify types instead of values.
 
 	switch v := e.(type) {
 
